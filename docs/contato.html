@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Contato · Helenara Andrade</title>
+<meta name="description" content="Contato de Helenara Andrade.">
+<meta property="og:title" content="Contato · Helenara Andrade">
+<meta property="og:description" content="Contato de Helenara Andrade.">
+<meta name="theme-color" content="#F8F7F4">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head><body class=""><header class="top"><a class="brand" href="index.html">Helenara Andrade</a><nav class="nav" id="menu" aria-label="Menu"><a href="index.html">Início</a><a href="selecao.html">Obras selecionadas</a><a href="obras.html">Todas as obras</a><a href="series.html">Séries</a><a href="sobre.html">Sobre a artista</a><a href="exposicoes.html">Exposições</a><a href="contato.html" aria-current="page">Contato</a></nav><button class="mbtn" aria-controls="menu" aria-expanded="false">Menu</button></header><main class="main"><section class="contato"><div class="fx"><h1>Contato</h1><p>Para informações sobre obras, disponibilidade, exposições e projetos, entre em contato.</p><p>Curitiba, Brasil</p></div><ul class="clist fx"><li><small>E-mail</small><a href="mailto:helenara3@gmail.com">helenara3@gmail.com</a></li><li><small>WhatsApp</small><a href="https://wa.me/5541991652920" target="_blank" rel="noopener">+55 41 99165 2920</a></li><li><small>Instagram</small><a href="https://instagram.com/helenarandrade" target="_blank" rel="noopener">@helenarandrade</a></li></ul></section></main><footer class="foot"><span>© 2026 Helenara Andrade · Curitiba, Brasil</span><nav><a href="https://instagram.com/helenarandrade" target="_blank" rel="noopener">Instagram</a><a href="mailto:helenara3@gmail.com">E-mail</a><a href="https://wa.me/5541991652920" target="_blank" rel="noopener">WhatsApp</a></nav></footer><div id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""><button aria-label="Fechar">×</button></div><script>
+(()=>{const lb=document.getElementById('lb');if(!lb)return;const im=lb.querySelector('img');let s=1,x=0,y=0,d=null,m=false;
+const ap=()=>{im.style.transform=`translate(${x}px,${y}px) scale(${s})`;lb.classList.toggle('z',s>1)};
+const open=src=>{im.src=src;s=1;x=y=0;ap();lb.classList.add('on');document.body.style.overflow='hidden'};
+const close=()=>{lb.classList.remove('on');document.body.style.overflow=''};
+document.querySelectorAll('[data-zoom]').forEach(el=>el.addEventListener('click',()=>open(el.dataset.zoom||el.src)));
+lb.querySelector('button').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+im.addEventListener('pointerdown',e=>{d=[e.clientX,e.clientY];m=false;im.setPointerCapture(e.pointerId)});
+im.addEventListener('pointermove',e=>{if(!d||s===1)return;const dx=e.clientX-d[0],dy=e.clientY-d[1];if(Math.abs(dx)+Math.abs(dy)>3)m=true;x+=dx;y+=dy;d=[e.clientX,e.clientY];ap()});
+im.addEventListener('pointerup',e=>{d=null;if(m)return;if(s>1){s=1;x=y=0}else{const r=im.getBoundingClientRect();s=2.6;x=(r.left+r.width/2-e.clientX)*(s-1);y=(r.top+r.height/2-e.clientY)*(s-1)}ap()});
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+lb.addEventListener('wheel',e=>{e.preventDefault();s=Math.min(5,Math.max(1,s*Math.exp(-e.deltaY*.002)));if(s===1){x=y=0}ap()},{passive:false});
+document.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{const v=document.querySelector('.view img');v.src=b.dataset.src;v.dataset.zoom=b.dataset.full;
+ document.querySelectorAll('.thumbs button').forEach(o=>o.setAttribute('aria-current',o===b))});
+})();
+
+(()=>{const bs=[...document.querySelectorAll('.modes button')];if(!bs.length)return;
+bs.forEach(b=>b.onclick=()=>{const p=b.dataset.m==='parede';bs.forEach(o=>o.setAttribute('aria-pressed',o===b));
+document.querySelector('.wall').hidden=!p;document.querySelector('.view').hidden=p;
+const t=document.querySelector('.thumbs');if(t)t.hidden=p;const c=document.querySelector('.zoomcap');if(c)c.hidden=p;const wc=document.querySelector('.wallcap');if(wc)wc.hidden=!p;})})();
+
+(()=>{document.querySelectorAll('img.im').forEach(i=>{const f=()=>i.classList.add('ok');i.complete&&i.naturalWidth?f():i.addEventListener('load',f)});
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+document.querySelectorAll('.fx').forEach(el=>io?io.observe(el):el.classList.add('in'));
+const b=document.querySelector('.mbtn');if(b)b.onclick=()=>{const on=document.body.classList.toggle('menu-on');b.textContent=on?'Fechar':'Menu';b.setAttribute('aria-expanded',on)};})();
+</script></body></html>
