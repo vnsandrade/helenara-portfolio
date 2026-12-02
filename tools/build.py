@@ -199,7 +199,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.7 var(--fb);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
-h1,h2,h3{font-family:var(--fs);font-weight:400;letter-spacing:-.005em;line-height:1.08;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:var(--fn);font-weight:400;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .lnk{display:inline-flex;gap:10px;align-items:center;font-size:14px;letter-spacing:.02em;border-bottom:1px solid currentColor;padding-bottom:2px;transition:opacity .3s}
 .lnk:hover{opacity:.55}
@@ -286,7 +286,7 @@ h1,h2,h3{font-family:var(--fs);font-weight:400;letter-spacing:-.005em;line-heigh
 .thumbs img{width:64px;height:64px;object-fit:cover}
 .cap{font-size:12px;color:var(--muted);margin:14px 0 0;text-align:center}
 .obra-txt{position:sticky;top:120px;display:flex;flex-direction:column;gap:30px;padding-top:8px}
-.obra-txt h1{font-size:clamp(36px,3.2vw,52px);font-style:italic}
+.obra-txt h1{font-size:clamp(34px,3vw,48px)}
 .obra-txt .yr{margin:10px 0 0;color:var(--muted)}
 .ficha{margin:0;display:grid;gap:14px;font-size:14px;border-top:1px solid var(--line);padding-top:24px}
 .ficha div{display:grid;gap:2px}
@@ -316,7 +316,7 @@ h1,h2,h3{font-family:var(--fs);font-weight:400;letter-spacing:-.005em;line-heigh
 .expo ul{list-style:none;margin:0;padding:0}
 .expo li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
 .expo li b{font-weight:400;color:var(--muted)}
-.expo li span{font-family:var(--fs);font-size:24px;line-height:1.25}
+.expo li span{font-family:var(--fn);font-size:22px;line-height:1.25;letter-spacing:-.01em}
 .expo li small{display:block;font-family:var(--fb);font-size:14px;color:var(--muted);margin-top:4px}
 .contato{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);padding-top:72px;align-items:start}
 .contato h1{font-size:clamp(44px,4.6vw,72px)}
