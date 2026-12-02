@@ -230,7 +230,7 @@ h1,h2,h3{font-family:var(--fs);font-weight:400;letter-spacing:-.005em;line-heigh
 .im{opacity:0;transition:opacity .9s var(--ease)}
 .im.ok{opacity:1}
 /* abertura */
-.hero{position:relative;margin:0 calc(-1 * var(--pad));height:calc(100svh - 82px);min-height:520px;overflow:hidden;background:#cfc8c4;color:#fff}
+.hero{position:relative;margin:0 calc(-1 * var(--pad));height:min(calc(100svh - 82px),58vw);min-height:420px;overflow:hidden;background:#cfc8c4;color:#fff}
 .hero>a{position:absolute;inset:0}
 .hero img{width:100%;height:100%;object-fit:cover;object-position:50% 21%;animation:hin 2.6s var(--ease) both}
 @keyframes hin{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:none}}
@@ -341,7 +341,7 @@ h1,h2,h3{font-family:var(--fs);font-weight:400;letter-spacing:-.005em;line-heigh
  .nav a::after{display:none}
  body.menu-on{overflow:hidden}
  body.menu-on .nav{opacity:1;visibility:visible}
- .hero{height:calc(100svh - 68px);min-height:440px}
+ .hero{height:min(calc(100svh - 68px),125vw);min-height:440px}
  .hcap{flex-direction:column;align-items:flex-start}
  .hero h1{font-size:11.5vw}
  .hero .leg{text-align:left}
@@ -427,6 +427,8 @@ def parede(w, tam):
 
 
 
+import hashlib
+CSS_V = hashlib.md5(CSS.encode()).hexdigest()[:8]
 SERIES_NAV, SERIES_TXT, SEL = [], {}, []
 HERO_ID = "o08"  # Presença Velada (2026)
 MENU = [("inicio", "Início", "index.html"), ("selecao", "Obras selecionadas", "selecao.html"), ("obras", "Todas as obras", "obras.html"),
@@ -444,7 +446,7 @@ def pagina(titulo, desc, corpo, rel, atual, artifact_index=False, og="", classe=
               '<link rel="stylesheet" href="https://use.typekit.net/jdn4fjj.css">\n'
               '<link rel="preconnect" href="https://api.fontshare.com" crossorigin>\n'
               '<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500&display=swap">\n'
-            + f'<link rel="stylesheet" href="{rel}estilo.css">\n')
+            + f'<link rel="stylesheet" href="{rel}estilo.css?v={CSS_V}">\n')
     cur = lambda k: ' aria-current="page"' if atual == k else ""
     nav = "".join(f'<a href="{rel}{h}"{cur(k)}>{t}</a>' for k, t, h in MENU)
     top = (f'<header class="top"><a class="brand" href="{rel}index.html">{e(ARTISTA["nome"])}</a>'
