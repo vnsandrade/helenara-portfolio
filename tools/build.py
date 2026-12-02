@@ -192,7 +192,7 @@ def separar_paineis(w, media, out, tam):
 
 CSS = """
 :root{--bg:#F8F7F4;--ink:#1C1B19;--muted:#7A766F;--line:#E4E1DB;--card:#EFEDE8;
---fs:"Cormorant Garamond","Times New Roman",Georgia,serif;--fb:"Satoshi","Helvetica Neue",Helvetica,Arial,sans-serif;
+--fn:"neue-haas-grotesk-display","Neue Haas Grotesk Display Pro","Helvetica Neue",Helvetica,Arial,sans-serif;--fs:"Cormorant Garamond","Times New Roman",Georgia,serif;--fb:"Satoshi","Helvetica Neue",Helvetica,Arial,sans-serif;
 --ease:cubic-bezier(.22,1,.36,1);--pad:clamp(20px,4.5vw,72px);color-scheme:light}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -211,7 +211,8 @@ h1,h2,h3{font-family:var(--fs);font-weight:400;letter-spacing:-.005em;line-heigh
 .eyebrow{font:500 11px/1.4 var(--fb);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
 /* cabeçalho */
 .top{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:32px;padding:26px var(--pad);background:rgba(248,247,244,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.brand{font-family:var(--fs);font-size:25px;letter-spacing:.01em;line-height:1;white-space:nowrap}
+.brand,.nm{font-family:var(--fn);font-weight:500;letter-spacing:-.01em}
+.brand{font-size:21px;line-height:1;white-space:nowrap}
 .nav{display:flex;gap:clamp(16px,2vw,32px);font-size:13.5px;letter-spacing:.02em}
 .nav a{position:relative;color:#4d4a45;transition:color .3s;white-space:nowrap}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
@@ -229,11 +230,17 @@ h1,h2,h3{font-family:var(--fs);font-weight:400;letter-spacing:-.005em;line-heigh
 .im{opacity:0;transition:opacity .9s var(--ease)}
 .im.ok{opacity:1}
 /* abertura */
-.hero{display:grid;grid-template-columns:minmax(260px,1fr) auto;gap:clamp(32px,6vw,110px);align-items:end;min-height:calc(100svh - 96px);padding:24px 0 64px}
-.hero h1{font-size:clamp(46px,5.6vw,92px);line-height:.98}
-.hero .sub{margin:22px 0 40px;color:var(--muted);font-size:15px}
-.hero figure{margin:0;justify-self:end}
-.hero figure img{height:min(74svh,860px);width:auto;max-width:52vw;object-fit:contain}
+.hero{position:relative;margin:0 calc(-1 * var(--pad));height:calc(100svh - 82px);min-height:520px;overflow:hidden;background:#cfc8c4;color:#fff}
+.hero>a{position:absolute;inset:0}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 21%;animation:hin 2.6s var(--ease) both}
+@keyframes hin{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:none}}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(20,18,16,.42));pointer-events:none}
+.hcap{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(28px,5vh,56px);z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;pointer-events:none}
+.hcap a{pointer-events:auto}
+.hero h1{font-size:clamp(48px,7.4vw,124px);line-height:.95;letter-spacing:-.03em;color:#fff}
+.hero .sub{margin:16px 0 0;font-size:14px;letter-spacing:.04em;opacity:.85}
+.hero .leg{color:rgba(255,255,255,.82);text-align:right;margin:0}
+.hero .leg .t{color:#fff}
 .leg{margin-top:14px;font-size:13px;line-height:1.55;color:var(--muted)}
 .leg i,.leg .t{font-family:var(--fs);font-style:italic;font-size:17px;color:var(--ink)}
 /* cabeçalho de página */
@@ -334,9 +341,10 @@ h1,h2,h3{font-family:var(--fs);font-weight:400;letter-spacing:-.005em;line-heigh
  .nav a::after{display:none}
  body.menu-on{overflow:hidden}
  body.menu-on .nav{opacity:1;visibility:visible}
- .hero{grid-template-columns:1fr;min-height:0;padding:24px 0 0;gap:40px}
- .hero figure{justify-self:start}
- .hero figure img{height:auto;max-height:70svh;max-width:100%}
+ .hero{height:calc(100svh - 68px);min-height:440px}
+ .hcap{flex-direction:column;align-items:flex-start}
+ .hero h1{font-size:11.5vw}
+ .hero .leg{text-align:left}
  .sr2,.about,.obra,.sobre,.contato{grid-template-columns:1fr}
  .obra-txt,.sobre figure{position:static}
  .grid{--h:210px;gap:56px 24px}
@@ -433,6 +441,7 @@ def pagina(titulo, desc, corpo, rel, atual, artifact_index=False, og="", classe=
             + '<meta name="theme-color" content="#F8F7F4">\n'
               '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
               '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">\n'
+              '<link rel="stylesheet" href="https://use.typekit.net/jdn4fjj.css">\n'
               '<link rel="preconnect" href="https://api.fontshare.com" crossorigin>\n'
               '<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500&display=swap">\n'
             + f'<link rel="stylesheet" href="{rel}estilo.css">\n')
@@ -500,6 +509,7 @@ def build(args):
     raiz = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
     for f in ("parede.jpg", "parede-vazia.jpg", "pessoa.png"):
         shutil.copyfile(os.path.join(raiz, "data", "parede", f), os.path.join(args.out, "img", f))
+    shutil.copyfile(os.path.join(raiz, "data", "hero.jpg"), os.path.join(args.out, "img", "hero.jpg"))
     open(os.path.join(args.out, "estilo.css"), "w").write(CSS)
     nome = ARTISTA["nome"]
     global SERIES_NAV, SERIES_TXT, SEL
@@ -572,7 +582,7 @@ def build(args):
     # sobre a artista
     formacao = dict(CV)["Formação"]
     corpo = (f'<section class="sobre"><figure class="fx"><img class="im" src="img/inicio.jpg" alt="{e(nome)} no ateliê"></figure>'
-             f'<div class="txt fx"><h1>{e(nome)}</h1><p class="sub">Artista visual. Nascida em Porto Alegre (RS), vive e trabalha em Curitiba (PR).</p>'
+             f'<div class="txt fx"><h1 class="nm">{e(nome)}</h1><p class="sub">Artista visual. Nascida em Porto Alegre (RS), vive e trabalha em Curitiba (PR).</p>'
              + "".join(f"<p>{e(p)}</p>" for p in STATEMENT)
              + f'<div class="cvb"><h2>Formação</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in formacao)}</ul></div>'
              f'<div class="cvb"><a class="lnk" href="exposicoes.html">Exposições</a>&nbsp;&nbsp;&nbsp;&nbsp;<a class="lnk" href="contato.html">Contato</a></div></div></section>')
@@ -594,10 +604,9 @@ def build(args):
     open(os.path.join(args.out, "contato.html"), "w").write(pagina(f"Contato · {nome}", f"Contato de {nome}.", corpo, "", "contato"))
     # início
     h = por_id[HERO_ID]
-    hero = (f'<section class="hero"><div class="fx"><h1>{e(nome)}</h1><p class="sub">Artista visual · {e(ARTISTA["local"])}</p>'
-            f'<a class="lnk" href="selecao.html">Obras selecionadas</a></div>'
-            f'<figure class="fx"><a href="obras/{h["slug"]}.html"><img class="im" src="img/{h["foto"]}.jpg" alt="{e(h["t"])}"></a>'
-            f'<figcaption class="leg">{legenda(h)}</figcaption></figure></section>')
+    hero = (f'<section class="hero"><a href="obras/{h["slug"]}.html" aria-label="{e(h["t"])}"><img src="img/hero.jpg" alt="{e(h["t"])}, {e(h["a"])}" fetchpriority="high"></a>'
+            f'<div class="hcap"><div><h1 class="nm">{e(nome)}</h1><p class="sub">Artista visual · {e(ARTISTA["local"])}</p></div>'
+            f'<a class="leg" href="obras/{h["slug"]}.html">{legenda(h)}</a></div></section>')
     sel = (f'<section class="sec"><div class="shd fx"><h2>Obras selecionadas</h2><a class="lnk" href="selecao.html">Ver a seleção</a></div>'
            + grade([w for w in SEL if w["id"] != HERO_ID][:8], "", tam) + '</section>')
     sers = "".join(f'<a class="fx" href="series/{sl}.html" style="--r:{ratio(W_ser[n][0], tam):.4f}"><img class="im" src="img/{W_ser[n][0]["foto"]}-t.jpg" alt="" loading="lazy">'
@@ -605,7 +614,7 @@ def build(args):
     series_sec = (f'<section class="sec"><div class="shd fx"><h2>Séries</h2><a class="lnk" href="series.html">Todas as séries</a></div>'
                   f'<div class="row">{sers}</div></section>')
     about = (f'<section class="sec"><div class="about"><img class="im fx" src="img/inicio.jpg" alt="{e(nome)} no ateliê" loading="lazy">'
-             f'<div class="fx"><p class="eyebrow">Sobre a artista</p><h2>{e(nome)}</h2><p>{e(STATEMENT[0])} {e(STATEMENT[3])}</p>'
+             f'<div class="fx"><p class="eyebrow">Sobre a artista</p><h2 class="nm">{e(nome)}</h2><p>{e(STATEMENT[0])} {e(STATEMENT[3])}</p>'
              f'<a class="lnk" href="sobre.html">Sobre a artista</a></div></div></section>')
     for velho in ("previa.html",):
         if os.path.exists(os.path.join(args.out, velho)):
@@ -616,7 +625,7 @@ def build(args):
     for f in glob.glob(os.path.join(args.out, "obras", "*.html")):
         if os.path.basename(f) not in validas:
             os.remove(f)
-    usadas = {k + x for k in keys for x in (".jpg", "-t.jpg")} | {"parede.jpg", "parede-vazia.jpg"} | {p + ".jpg" for w in W for p in w.get("paineis", [])}
+    usadas = {k + x for k in keys for x in (".jpg", "-t.jpg")} | {"parede.jpg", "parede-vazia.jpg", "hero.jpg"} | {p + ".jpg" for w in W for p in w.get("paineis", [])}
     for f in glob.glob(os.path.join(args.out, "img", "*.jpg")):
         if os.path.basename(f) not in usadas:
             os.remove(f)
