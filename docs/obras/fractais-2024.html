@@ -11,27 +11,53 @@
 <link rel="stylesheet" href="https://use.typekit.net/jdn4fjj.css">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500&display=swap">
-<link rel="stylesheet" href="../estilo.css?v=94db6e1f">
+<link rel="stylesheet" href="../estilo.css?v=b15431cd">
 </head><body class=""><header class="top"><a class="brand" href="../index.html">Helenara Andrade</a><nav class="nav" id="menu" aria-label="Menu"><a href="../index.html">Início</a><a href="../selecao.html">Obras selecionadas</a><a href="../obras.html" aria-current="page">Todas as obras</a><a href="../series.html">Séries</a><a href="../sobre.html">Sobre a artista</a><a href="../exposicoes.html">Exposições</a><a href="../contato.html">Contato</a></nav><button class="mbtn" aria-controls="menu" aria-expanded="false">Menu</button></header><main class="main"><article><div style="padding-top:40px"><a class="lnk mut back" href="../obras.html">← Todas as obras</a></div><div class="obra"><div><div class="wall stage" hidden><svg viewBox="0 150 1200 1600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Fractais em escala na parede do ateliê"><defs><filter id="sh" x="-10%" y="-10%" width="125%" height="125%"><feDropShadow dx="6" dy="9" stdDeviation="9" flood-color="#000" flood-opacity=".26"/></filter></defs><image href="../img/parede-vazia.jpg" x="0" y="0" width="1200" height="1800"/><g filter="url(#sh)"><image href="../img/25.jpg" x="422.2" y="534.9" width="304.7" height="450.9" preserveAspectRatio="none"/></g></svg></div><div class="view stage"><img src="../img/25.jpg" data-zoom="../img/25.jpg" alt="Fractais"></div><p class="cap wallcap" hidden>Simulação em escala aproximada na parede do ateliê. A artista tem 1,60 m.</p><div class="thumbs"><button data-src="../img/25.jpg" data-full="../img/25.jpg" aria-current="true" aria-label="Foto 1"><img src="../img/25-t.jpg" alt="" loading="lazy"></button><button data-src="../img/6296e46103fca6c3112aa7d970758d13.jpg" data-full="../img/6296e46103fca6c3112aa7d970758d13.jpg" aria-current="false" aria-label="Foto 2"><img src="../img/6296e46103fca6c3112aa7d970758d13-t.jpg" alt="" loading="lazy"></button><button data-src="../img/ad1028ef05f1271fe20bac7719fa8e1f.jpg" data-full="../img/ad1028ef05f1271fe20bac7719fa8e1f.jpg" aria-current="false" aria-label="Foto 3"><img src="../img/ad1028ef05f1271fe20bac7719fa8e1f-t.jpg" alt="" loading="lazy"></button><button data-src="../img/8f771d3c9ec7215f45e4a1506abd3ce8.jpg" data-full="../img/8f771d3c9ec7215f45e4a1506abd3ce8.jpg" aria-current="false" aria-label="Foto 4"><img src="../img/8f771d3c9ec7215f45e4a1506abd3ce8-t.jpg" alt="" loading="lazy"></button><button data-src="../img/691ffe81c50eb06474d8b5bc44a94778.jpg" data-full="../img/691ffe81c50eb06474d8b5bc44a94778.jpg" aria-current="false" aria-label="Foto 5"><img src="../img/691ffe81c50eb06474d8b5bc44a94778-t.jpg" alt="" loading="lazy"></button></div><p class="cap zoomcap">Clique ou toque na imagem para ampliar</p></div><aside class="obra-txt"><div><h1>Fractais</h1><p class="yr">2024</p></div><dl class="ficha"><div><dt>Técnica</dt><dd>Acrílica sobre tela</dd></div><div><dt>Dimensões</dt><dd>74 × 50 cm</dd></div></dl><div class="modes" role="group" aria-label="Visualização"><button type="button" data-m="obra" aria-pressed="true">Obra</button><button type="button" data-m="parede" aria-pressed="false">Na parede, em escala</button></div><div class="cta"><a class="btn dark" href="https://wa.me/5541991652920?text=Ol%C3%A1%2C%20Helenara%21%20Tenho%20interesse%20na%20obra%20%22Fractais%22%20%282024%29." target="_blank" rel="noopener">Consultar disponibilidade</a><a class="lnk mut" href="mailto:helenara3@gmail.com?subject=Obra%3A%20Fractais&body=Ol%C3%A1%2C%20Helenara%21%20Tenho%20interesse%20na%20obra%20%22Fractais%22%20%282024%29.">ou escreva por e-mail</a></div></aside></div><nav class="pn" aria-label="Outras obras"><a href="instinto-2024.html">← <i>Instinto</i></a><a href="ecos-da-natureza-2024.html"><i>Ecos da Natureza</i> →</a></nav></article></main><footer class="foot"><span>© 2026 Helenara Andrade · Curitiba, Brasil</span><nav><a href="https://instagram.com/helenarandrade" target="_blank" rel="noopener">Instagram</a><a href="mailto:helenara3@gmail.com">E-mail</a><a href="https://wa.me/5541991652920" target="_blank" rel="noopener">WhatsApp</a></nav></footer><div id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""><button aria-label="Fechar">×</button></div><script>
 (()=>{const lb=document.getElementById('lb');if(!lb)return;const im=lb.querySelector('img');let s=1,x=0,y=0,d=null,m=false;
 const ap=()=>{im.style.transform=`translate(${x}px,${y}px) scale(${s})`;lb.classList.toggle('z',s>1)};
-const open=src=>{im.src=src;s=1;x=y=0;ap();lb.classList.add('on');document.body.style.overflow='hidden'};
-const close=()=>{lb.classList.remove('on');document.body.style.overflow=''};
-document.querySelectorAll('[data-zoom]').forEach(el=>el.addEventListener('click',()=>open(el.dataset.zoom||el.src)));
-lb.querySelector('button').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const open=src=>{im.src=src;s=1;x=y=0;ap();lb.classList.add('on')};
+window.__lbClose=()=>{if(!lb.classList.contains('on'))return false;lb.classList.remove('on');return true};
+lb.querySelector('button').onclick=()=>window.__lbClose();
+document.addEventListener('click',e=>{
+ const z=e.target.closest('[data-zoom]');if(z&&!lb.contains(z)){open(z.dataset.zoom||z.src);return}
+ const tb=e.target.closest('.thumbs button');if(tb){const a=tb.closest('.obra');const v=a.querySelector('.view img');v.src=tb.dataset.src;v.dataset.zoom=tb.dataset.full;
+  a.querySelectorAll('.thumbs button').forEach(o=>o.setAttribute('aria-current',o===tb));return}
+ const mb=e.target.closest('.modes button');if(mb){const a=mb.closest('.obra'),p=mb.dataset.m==='parede';a.querySelectorAll('.modes button').forEach(o=>o.setAttribute('aria-pressed',o===mb));
+  a.querySelector('.wall').hidden=!p;a.querySelector('.view').hidden=p;['.thumbs','.zoomcap'].forEach(c=>{const el=a.querySelector(c);if(el)el.hidden=p});
+  const wc=a.querySelector('.wallcap');if(wc)wc.hidden=!p}});
 im.addEventListener('pointerdown',e=>{d=[e.clientX,e.clientY];m=false;im.setPointerCapture(e.pointerId)});
 im.addEventListener('pointermove',e=>{if(!d||s===1)return;const dx=e.clientX-d[0],dy=e.clientY-d[1];if(Math.abs(dx)+Math.abs(dy)>3)m=true;x+=dx;y+=dy;d=[e.clientX,e.clientY];ap()});
 im.addEventListener('pointerup',e=>{d=null;if(m)return;if(s>1){s=1;x=y=0}else{const r=im.getBoundingClientRect();s=2.6;x=(r.left+r.width/2-e.clientX)*(s-1);y=(r.top+r.height/2-e.clientY)*(s-1)}ap()});
-lb.addEventListener('click',e=>{if(e.target===lb)close()});
+lb.addEventListener('click',e=>{if(e.target===lb)window.__lbClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('#ov.on'))window.__lbClose()});
 lb.addEventListener('wheel',e=>{e.preventDefault();s=Math.min(5,Math.max(1,s*Math.exp(-e.deltaY*.002)));if(s===1){x=y=0}ap()},{passive:false});
-document.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{const v=document.querySelector('.view img');v.src=b.dataset.src;v.dataset.zoom=b.dataset.full;
- document.querySelectorAll('.thumbs button').forEach(o=>o.setAttribute('aria-current',o===b))});
 })();
 
-(()=>{const bs=[...document.querySelectorAll('.modes button')];if(!bs.length)return;
-bs.forEach(b=>b.onclick=()=>{const p=b.dataset.m==='parede';bs.forEach(o=>o.setAttribute('aria-pressed',o===b));
-document.querySelector('.wall').hidden=!p;document.querySelector('.view').hidden=p;
-const t=document.querySelector('.thumbs');if(t)t.hidden=p;const c=document.querySelector('.zoomcap');if(c)c.hidden=p;const wc=document.querySelector('.wallcap');if(wc)wc.hidden=!p;})})();
+(()=>{const SEL='a.item,.row a[href*="obras/"]';let ov=null,list=[],idx=-1,pushed=false,sy=0;const T0=document.title;
+const slugOf=u=>(u.match(/obras\/([^/?#]+)\.html/)||[])[1];
+const urlOf=sl=>{const a=document.querySelector(`a[href$="obras/${sl}.html"]`);return a?a.href:new URL('obras/'+sl+'.html',location.href).href};
+function mk(){ov=document.createElement('div');ov.id='ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+ ov.innerHTML='<div class="ovbar"><div class="ovnav"><button class="ovp" aria-label="Obra anterior">←</button><button class="ovn" aria-label="Próxima obra">→</button></div><button class="ovx">Fechar <span aria-hidden="true">×</span></button></div><div class="ovc"></div>';
+ document.body.appendChild(ov);ov.querySelector('.ovx').onclick=close;ov.querySelector('.ovp').onclick=()=>step(-1);ov.querySelector('.ovn').onclick=()=>step(1)}
+async function load(url){const c=ov.querySelector('.ovc');c.style.opacity=.15;
+ try{const r=await fetch(url);const d=new DOMParser().parseFromString(await r.text(),'text/html');const a=d.querySelector('.obra');
+  a.querySelectorAll('*').forEach(el=>['src','href','data-src','data-full','data-zoom'].forEach(k=>{const v=el.getAttribute(k);if(v&&!/^(https?:|mailto:|#|data:)/.test(v))el.setAttribute(k,new URL(v,r.url).href)}));
+  c.replaceChildren(document.importNode(a,true));document.title=d.title}catch(e){location.href=url;return}
+ c.style.opacity=1;ov.scrollTop=0;const n=list.length>1;ov.querySelector('.ovnav').style.visibility=n?'visible':'hidden'}
+function show(url){if(!ov)mk();if(!ov.classList.contains('on'))sy=scrollY;idx=list.indexOf(url);document.body.classList.add('ov-on');ov.classList.add('on');load(url)}
+function close(){if(!ov||!ov.classList.contains('on'))return;if(pushed){pushed=false;history.back();return}
+ history.replaceState(null,'',location.pathname+location.search);hide()}
+function hide(){ov.classList.remove('on');document.body.classList.remove('ov-on');document.title=T0;scrollTo(0,sy);requestAnimationFrame(()=>scrollTo(0,sy))}
+function step(k){if(list.length<2)return;idx=(idx+k+list.length)%list.length;const u=list[idx];history.replaceState({ov:1},'','#obra='+slugOf(u));load(u)}
+const collect=()=>[...new Set([...document.querySelectorAll(SEL)].map(x=>x.href))];
+document.addEventListener('click',e=>{const a=e.target.closest(SEL);if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+ e.preventDefault();list=collect();history.pushState({ov:1},'','#obra='+slugOf(a.href));pushed=true;show(a.href)});
+addEventListener('popstate',()=>{const m=location.hash.match(/^#obra=(.+)/);if(m){list=collect();show(urlOf(m[1]))}else if(ov){pushed=false;hide()}});
+addEventListener('keydown',e=>{if(!ov||!ov.classList.contains('on'))return;if(e.key==='Escape'){if(!(window.__lbClose&&window.__lbClose()))close()}
+ else if(e.key==='ArrowRight'&&!document.querySelector('#lb.on'))step(1);else if(e.key==='ArrowLeft'&&!document.querySelector('#lb.on'))step(-1)});
+const m=location.hash.match(/^#obra=(.+)/);if(m){list=collect();show(urlOf(m[1]))}
+document.querySelectorAll('a.back').forEach(a=>a.addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}}));
+})();
 
 (()=>{document.querySelectorAll('img.im').forEach(i=>{const f=()=>i.classList.add('ok');i.complete&&i.naturalWidth?f():i.addEventListener('load',f)});
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;

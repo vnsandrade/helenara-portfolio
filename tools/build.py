@@ -242,7 +242,7 @@ h1,h2,h3{font-family:var(--fn);font-weight:400;letter-spacing:-.02em;line-height
 .hero .leg{color:rgba(255,255,255,.82);text-align:right;margin:0}
 .hero .leg .t{color:#fff}
 .leg{margin-top:14px;font-size:13px;line-height:1.55;color:var(--muted)}
-.leg i,.leg .t{font-family:var(--fs);font-style:normal;font-size:17px;color:var(--ink)}
+.leg i,.leg .t{font-family:var(--fn);font-style:normal;font-weight:500;font-size:15px;letter-spacing:-.005em;color:var(--ink)}
 /* cabeçalho de página */
 .phead{padding:72px 0 64px;max-width:900px}
 .phead h1{font-size:clamp(40px,4.6vw,72px)}
@@ -256,7 +256,7 @@ h1,h2,h3{font-family:var(--fn);font-weight:400;letter-spacing:-.02em;line-height
 .frame img{width:100%;height:100%;object-fit:contain;transition:opacity .9s var(--ease),transform 1.2s var(--ease)}
 .item:hover .frame img{transform:scale(1.015)}
 .meta{margin-top:16px;font-size:13px;line-height:1.5;color:var(--muted)}
-.meta .t{font-family:var(--fs);font-style:normal;font-size:18px;color:var(--ink)}
+.meta .t{font-family:var(--fn);font-weight:500;font-size:15.5px;letter-spacing:-.005em;color:var(--ink)}
 .sold{display:inline-block;margin-top:4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 /* séries */
 .slist{display:grid;gap:120px}
@@ -299,7 +299,7 @@ h1,h2,h3{font-family:var(--fn);font-weight:400;letter-spacing:-.02em;line-height
 .cta{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .pn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:110px;padding-top:36px;font-size:14px}
 .pn a{color:var(--muted);transition:color .3s}.pn a:hover{color:var(--ink)}
-.pn i{font-family:var(--fs);font-style:normal;font-size:18px;color:var(--ink)}
+.pn i{font-family:var(--fn);font-style:normal;font-weight:500;font-size:15.5px;color:var(--ink)}
 /* sobre, exposições e contato */
 .sobre{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,7vw,120px);align-items:start;padding-top:72px}
 .sobre figure{margin:0;position:sticky;top:120px}
@@ -326,6 +326,18 @@ h1,h2,h3{font-family:var(--fn);font-weight:400;letter-spacing:-.02em;line-height
 .clist small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .clist a{font-family:var(--fs);font-size:clamp(24px,2.2vw,32px);line-height:1.2;transition:opacity .3s}
 .clist a:hover{opacity:.55}
+/* obra em camada sobre a página */
+#ov{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s}
+#ov.on{opacity:1;visibility:visible}
+body.ov-on{overflow:hidden}
+.ovbar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:24px var(--pad);background:rgba(248,247,244,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ovbar button{background:none;border:0;font:400 14px/1 var(--fb);letter-spacing:.02em;color:var(--ink);cursor:pointer;padding:6px 0;transition:opacity .3s}
+.ovbar button:hover{opacity:.5}
+.ovnav{display:flex;gap:26px}.ovnav button{font-size:18px}
+.ovx span{font-size:20px;margin-left:6px;vertical-align:-1px}
+.ovc{padding:0 var(--pad) 90px;transition:opacity .35s var(--ease)}
+.ovc .obra{padding-top:8px}
+.ovc .obra-txt{top:96px}
 /* zoom */
 #lb{position:fixed;inset:0;background:rgba(248,247,244,.985);display:none;z-index:50;overflow:hidden;touch-action:none}
 #lb.on{display:flex;align-items:center;justify-content:center}
@@ -370,25 +382,51 @@ const b=document.querySelector('.mbtn');if(b)b.onclick=()=>{const on=document.bo
 LB_JS = """
 (()=>{const lb=document.getElementById('lb');if(!lb)return;const im=lb.querySelector('img');let s=1,x=0,y=0,d=null,m=false;
 const ap=()=>{im.style.transform=`translate(${x}px,${y}px) scale(${s})`;lb.classList.toggle('z',s>1)};
-const open=src=>{im.src=src;s=1;x=y=0;ap();lb.classList.add('on');document.body.style.overflow='hidden'};
-const close=()=>{lb.classList.remove('on');document.body.style.overflow=''};
-document.querySelectorAll('[data-zoom]').forEach(el=>el.addEventListener('click',()=>open(el.dataset.zoom||el.src)));
-lb.querySelector('button').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const open=src=>{im.src=src;s=1;x=y=0;ap();lb.classList.add('on')};
+window.__lbClose=()=>{if(!lb.classList.contains('on'))return false;lb.classList.remove('on');return true};
+lb.querySelector('button').onclick=()=>window.__lbClose();
+document.addEventListener('click',e=>{
+ const z=e.target.closest('[data-zoom]');if(z&&!lb.contains(z)){open(z.dataset.zoom||z.src);return}
+ const tb=e.target.closest('.thumbs button');if(tb){const a=tb.closest('.obra');const v=a.querySelector('.view img');v.src=tb.dataset.src;v.dataset.zoom=tb.dataset.full;
+  a.querySelectorAll('.thumbs button').forEach(o=>o.setAttribute('aria-current',o===tb));return}
+ const mb=e.target.closest('.modes button');if(mb){const a=mb.closest('.obra'),p=mb.dataset.m==='parede';a.querySelectorAll('.modes button').forEach(o=>o.setAttribute('aria-pressed',o===mb));
+  a.querySelector('.wall').hidden=!p;a.querySelector('.view').hidden=p;['.thumbs','.zoomcap'].forEach(c=>{const el=a.querySelector(c);if(el)el.hidden=p});
+  const wc=a.querySelector('.wallcap');if(wc)wc.hidden=!p}});
 im.addEventListener('pointerdown',e=>{d=[e.clientX,e.clientY];m=false;im.setPointerCapture(e.pointerId)});
 im.addEventListener('pointermove',e=>{if(!d||s===1)return;const dx=e.clientX-d[0],dy=e.clientY-d[1];if(Math.abs(dx)+Math.abs(dy)>3)m=true;x+=dx;y+=dy;d=[e.clientX,e.clientY];ap()});
 im.addEventListener('pointerup',e=>{d=null;if(m)return;if(s>1){s=1;x=y=0}else{const r=im.getBoundingClientRect();s=2.6;x=(r.left+r.width/2-e.clientX)*(s-1);y=(r.top+r.height/2-e.clientY)*(s-1)}ap()});
-lb.addEventListener('click',e=>{if(e.target===lb)close()});
+lb.addEventListener('click',e=>{if(e.target===lb)window.__lbClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('#ov.on'))window.__lbClose()});
 lb.addEventListener('wheel',e=>{e.preventDefault();s=Math.min(5,Math.max(1,s*Math.exp(-e.deltaY*.002)));if(s===1){x=y=0}ap()},{passive:false});
-document.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{const v=document.querySelector('.view img');v.src=b.dataset.src;v.dataset.zoom=b.dataset.full;
- document.querySelectorAll('.thumbs button').forEach(o=>o.setAttribute('aria-current',o===b))});
 })();
 """
 
 MODES_JS = """
-(()=>{const bs=[...document.querySelectorAll('.modes button')];if(!bs.length)return;
-bs.forEach(b=>b.onclick=()=>{const p=b.dataset.m==='parede';bs.forEach(o=>o.setAttribute('aria-pressed',o===b));
-document.querySelector('.wall').hidden=!p;document.querySelector('.view').hidden=p;
-const t=document.querySelector('.thumbs');if(t)t.hidden=p;const c=document.querySelector('.zoomcap');if(c)c.hidden=p;const wc=document.querySelector('.wallcap');if(wc)wc.hidden=!p;})})();
+(()=>{const SEL='a.item,.row a[href*="obras/"]';let ov=null,list=[],idx=-1,pushed=false,sy=0;const T0=document.title;
+const slugOf=u=>(u.match(/obras\\/([^/?#]+)\\.html/)||[])[1];
+const urlOf=sl=>{const a=document.querySelector(`a[href$="obras/${sl}.html"]`);return a?a.href:new URL('obras/'+sl+'.html',location.href).href};
+function mk(){ov=document.createElement('div');ov.id='ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+ ov.innerHTML='<div class="ovbar"><div class="ovnav"><button class="ovp" aria-label="Obra anterior">←</button><button class="ovn" aria-label="Próxima obra">→</button></div><button class="ovx">Fechar <span aria-hidden="true">×</span></button></div><div class="ovc"></div>';
+ document.body.appendChild(ov);ov.querySelector('.ovx').onclick=close;ov.querySelector('.ovp').onclick=()=>step(-1);ov.querySelector('.ovn').onclick=()=>step(1)}
+async function load(url){const c=ov.querySelector('.ovc');c.style.opacity=.15;
+ try{const r=await fetch(url);const d=new DOMParser().parseFromString(await r.text(),'text/html');const a=d.querySelector('.obra');
+  a.querySelectorAll('*').forEach(el=>['src','href','data-src','data-full','data-zoom'].forEach(k=>{const v=el.getAttribute(k);if(v&&!/^(https?:|mailto:|#|data:)/.test(v))el.setAttribute(k,new URL(v,r.url).href)}));
+  c.replaceChildren(document.importNode(a,true));document.title=d.title}catch(e){location.href=url;return}
+ c.style.opacity=1;ov.scrollTop=0;const n=list.length>1;ov.querySelector('.ovnav').style.visibility=n?'visible':'hidden'}
+function show(url){if(!ov)mk();if(!ov.classList.contains('on'))sy=scrollY;idx=list.indexOf(url);document.body.classList.add('ov-on');ov.classList.add('on');load(url)}
+function close(){if(!ov||!ov.classList.contains('on'))return;if(pushed){pushed=false;history.back();return}
+ history.replaceState(null,'',location.pathname+location.search);hide()}
+function hide(){ov.classList.remove('on');document.body.classList.remove('ov-on');document.title=T0;scrollTo(0,sy);requestAnimationFrame(()=>scrollTo(0,sy))}
+function step(k){if(list.length<2)return;idx=(idx+k+list.length)%list.length;const u=list[idx];history.replaceState({ov:1},'','#obra='+slugOf(u));load(u)}
+const collect=()=>[...new Set([...document.querySelectorAll(SEL)].map(x=>x.href))];
+document.addEventListener('click',e=>{const a=e.target.closest(SEL);if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+ e.preventDefault();list=collect();history.pushState({ov:1},'','#obra='+slugOf(a.href));pushed=true;show(a.href)});
+addEventListener('popstate',()=>{const m=location.hash.match(/^#obra=(.+)/);if(m){list=collect();show(urlOf(m[1]))}else if(ov){pushed=false;hide()}});
+addEventListener('keydown',e=>{if(!ov||!ov.classList.contains('on'))return;if(e.key==='Escape'){if(!(window.__lbClose&&window.__lbClose()))close()}
+ else if(e.key==='ArrowRight'&&!document.querySelector('#lb.on'))step(1);else if(e.key==='ArrowLeft'&&!document.querySelector('#lb.on'))step(-1)});
+const m=location.hash.match(/^#obra=(.+)/);if(m){list=collect();show(urlOf(m[1]))}
+document.querySelectorAll('a.back').forEach(a=>a.addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}}));
+})();
 """
 
 IC_EM = ""
